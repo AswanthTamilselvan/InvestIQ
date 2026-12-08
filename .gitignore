@@ -1,0 +1,30 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*
+# Environment variables
+.env
+frontend/.env
+
+# Python test coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Python tooling caches
+.mypy_cache/
+.ruff_cache/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Local editor settings
+.vscode/*
+!.vscode/extensions.json
+
+# Local backup files
+README.backup.md
