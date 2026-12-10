@@ -224,6 +224,19 @@ function Research({ initialSymbol = "" }) {
               <span>Data validation</span>
               <strong>{result.validation_status || "Not Available"}</strong>
             </div>
+
+            <div>
+              <span>Report generated (UTC)</span>
+              <strong>
+                {result.retrieved_at_utc
+                  ? new Date(result.retrieved_at_utc).toLocaleString("en-IN", {
+                      timeZone: "UTC",
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })
+                  : "Not Available"}
+              </strong>
+            </div>
           </section>
 
           <section className="research-report-card">

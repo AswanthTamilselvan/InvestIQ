@@ -1,7 +1,7 @@
 
 import json
 import math
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 from backend.app.services.ai_manager import AIManager
 
@@ -770,6 +770,7 @@ IMPORTANT FORMATTING:
                 "overall_status"
             ),
             "data_source": "Yahoo Finance via yfinance",
+            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
             "trading_currency": trading_currency,
             "financial_reporting_currency": financial_currency,
 

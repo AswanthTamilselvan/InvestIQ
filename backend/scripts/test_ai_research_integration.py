@@ -1,8 +1,8 @@
+from datetime import datetime
 
 import pytest
 
 from backend.app.financial import ai_interpreter
-
 
 @pytest.fixture
 def mock_research_pipeline(monkeypatch):
@@ -146,6 +146,16 @@ def test_complete_research_pipeline(mock_research_pipeline):
     assert result["validation_status"] == "VALID"
 
     assert result["data_source"] == "Yahoo Finance via yfinance"
+
+    # Verify report retrieval timestamp.
+    assert "retrieved_at_utc" in result
+
+    retrieved_at = datetime.fromisoformat(
+        result["retrieved_at_utc"]
+    )
+
+    assert retrieved_at.tzinfo is not None
+    assert retrieved_at.utcoffset().total_seconds() == 0
 
     assert result["trading_currency"] == "INR"
 
