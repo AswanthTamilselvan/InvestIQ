@@ -1,4 +1,4 @@
-
+import os
 from flask import Flask, jsonify
 from flask_cors import CORS
 
@@ -10,14 +10,22 @@ def create_app():
 
     app = Flask(__name__)
 
+    allowed_origins = os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    )
+
+    allowed_origins = [
+        origin.strip()
+        for origin in allowed_origins.split(",")
+        if origin.strip()
+    ]
+
     CORS(
         app,
         resources={
             r"/api/*": {
-                "origins": [
-                    "http://localhost:5173",
-                    "http://127.0.0.1:5173"
-                ]
+                "origins": allowed_origins
             }
         }
     )
